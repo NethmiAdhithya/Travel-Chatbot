@@ -1,0 +1,730 @@
+/* Color Palette */
+:root {
+    --primary: hsl(217, 100%, 54%);     
+    --primary-dark: #00236f;
+    --secondary: #34A853;    
+    --accent: #EA4335;     
+    --warning: #FBBC05;      
+    --background: #F5F7FA;
+    --text: #202124;
+    --text-light: #5F6368;
+    --white: #FFFFFF;
+    --bot-bubble: #F1F3F4;
+    --user-bubble: #E8F0FE;
+}
+
+
+
+
+/* body */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    background: linear-gradient(to top, #00145b, #1136cc, #879fff);
+    background-size: cover;
+}
+
+.chatbot-popup {
+    position: relative;
+    width: 420px;
+    background: var(--white);
+    overflow: hidden;
+    border-radius: 16px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+    display: flex;
+    flex-direction: column;
+    height: 80vh;
+}
+
+
+
+
+
+/* Header Styles */
+.chat-header {
+    display: flex;
+    align-items: center;
+    background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+    padding: 16px 20px;
+    justify-content: space-between;
+    color: var(--white);
+}
+
+.header-info {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+}
+
+.chatbot-logo {
+    height: 32px;
+    width: 32px;
+    fill: var(--white);
+}
+
+.logo-text {
+    font-size: 1.25rem;
+    font-weight: 600;
+}
+
+.tagline {
+    font-size: 0.75rem;
+    opacity: 0.9;
+    margin-left: 8px;
+}
+
+#close-chatbot {
+    border: none;
+    background: none;
+    color: var(--white);
+    cursor: pointer;
+    transition: transform 0.2s;
+}
+
+#close-chatbot:hover {
+    transform: translateY(2px);
+}
+
+
+
+
+
+/* Chat Body */
+.chat-body {
+    flex: 1;
+    padding: 20px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    background-color: var(--background);
+}
+
+.message {
+    display: flex;
+    gap: 12px;
+    max-width: 85%;
+}
+
+.bot-message {
+    align-self: flex-start;
+}
+
+.user-message {
+    align-self: flex-end;
+    flex-direction: row-reverse;
+}
+
+.bot-avatar {
+    height: 32px;
+    width: 32px;
+    flex-shrink: 0;
+    align-self: flex-end;
+    fill: var(--primary);
+}
+
+.message-text {
+    padding: 12px 16px;
+    border-radius: 18px;
+    font-size: 0.95rem;
+    line-height: 1.5;
+}
+
+.bot-message .message-text {
+    background: var(--bot-bubble);
+    color: var(--text);
+    border-bottom-left-radius: 4px;
+}
+
+.user-message .message-text {
+    background: var(--user-bubble);
+    color: var(--primary-dark);
+    border-bottom-right-radius: 4px;
+}
+
+.quick-options {
+    margin: 8px 0;
+    padding-left: 20px;
+}
+
+.quick-options li {
+    margin-bottom: 6px;
+    color: var(--text-light);
+}
+
+
+
+
+
+/* Suggestion Chips */
+.suggestion-chips {
+    display: flex;
+    gap: 8px;
+    padding: 0 20px 12px;
+    flex-wrap: wrap;
+    background: var(--background);
+}
+
+.chip {
+    padding: 6px 12px;
+    background: var(--white);
+    border: 1px solid var(--bot-bubble);
+    border-radius: 16px;
+    font-size: 0.85rem;
+    color: var(--text-light);
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.chip:hover {
+    background: var(--bot-bubble);
+    color: var(--primary-dark);
+}
+
+
+
+
+
+/* Footer Styles */
+.chat-footer {
+    padding: 16px 20px;
+    background: var(--white);
+    border-top: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+.chat-form {
+    display: flex;
+    align-items: center;
+    background: var(--white);
+    border-radius: 24px;
+    border: 1px solid var(--bot-bubble);
+    transition: border 0.2s;
+}
+
+.chat-form:focus-within {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 2px rgba(66, 133, 244, 0.2);
+}
+
+.message-input {
+    flex: 1;
+    border: none;
+    outline: none;
+    resize: none;
+    height: 40px;
+    padding: 10px 16px;
+    font-size: 0.95rem;
+    background: transparent;
+    max-height: 120px;
+}
+
+.chat-controls {
+    display: flex;
+    padding-right: 8px;
+    gap: 4px;
+}
+
+.chat-controls button {
+    border: none;
+    background: none;
+    cursor: pointer;
+    color: var(--text-light);
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+#send-message {
+    display: none;
+    background: var(--primary);
+    color: var(--white);
+}
+
+.message-input:valid ~ .chat-controls #send-message {
+    display: flex;
+}
+
+
+
+
+
+/* Typing Indicator */
+.thinking-indicator {
+    display: flex;
+    gap: 6px;
+    padding: 12px 0;
+}
+
+.dot {
+    width: 8px;
+    height: 8px;
+    background: var(--text-light);
+    border-radius: 50%;
+    opacity: 0.4;
+    animation: bounce 1.4s infinite ease-in-out;
+}
+
+.dot:nth-child(1) { animation-delay: 0s; }
+.dot:nth-child(2) { animation-delay: 0.2s; }
+.dot:nth-child(3) { animation-delay: 0.4s; }
+
+@keyframes bounce {
+    0%, 60%, 100% { transform: translateY(0); }
+    30% { transform: translateY(-5px); opacity: 0.8; }
+}
+
+
+
+
+
+/* Scrollbar */
+::-webkit-scrollbar {
+    width: 6px;
+}
+
+::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+    background: rgba(0, 0, 0, 0.1);
+    border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: rgba(0, 0, 0, 0.2);
+}
+
+
+
+
+
+/* Emoji Picker Styles */
+.emoji-picker-container {
+    position: absolute;
+    bottom: 80px;
+    right: 20px;
+    width: 320px;
+    background: #fff;
+    border-radius: 12px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.15);
+    z-index: 1000;
+    display: none;
+    overflow: hidden;
+  }
+  
+  .emoji-picker-container.active {
+    display: block;
+    animation: fadeInUp 0.2s ease-out;
+  }
+  
+  .emoji-picker {
+    height: 300px;
+    display: flex;
+    flex-direction: column;
+  }
+  
+  .emoji-categories {
+    display: flex;
+    padding: 8px;
+    background: #f2f2f2;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+  }
+  
+  .emoji-category {
+    flex: 1;
+    background: none;
+    border: none;
+    font-size: 1.5rem;
+    cursor: pointer;
+    padding: 5px 0;
+    border-radius: 6px;
+    transition: background 0.2s;
+  }
+  
+  .emoji-category:hover {
+    background: rgba(0, 0, 0, 0.05);
+  }
+  
+  .emoji-category.active {
+    background: #4285f4;
+    color: white;
+  }
+  
+  .emoji-grid {
+    flex: 1;
+    padding: 10px;
+    overflow-y: auto;
+    font-size: 1.8rem;
+    line-height: 2.2rem;
+    display: flex;
+    flex-wrap: wrap;
+    align-content: flex-start;
+  }
+  
+  .emoji-grid span {
+    display: inline-block;
+    width: 36px;
+    height: 36px;
+    text-align: center;
+    cursor: pointer;
+    border-radius: 6px;
+    transition: transform 0.2s, background 0.2s;
+  }
+  
+  .emoji-grid span:hover {
+    background: rgba(0, 0, 0, 0.05);
+    transform: scale(1.2);
+  }
+  
+  @keyframes fadeInUp {
+    from {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+.emoji-picker-container.active {
+    display: block;
+    animation: fadeInUp 0.2s ease-out;
+}
+
+
+
+
+
+/* Image Gallery Styles */
+.image-gallery {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 15px 0;
+    justify-content: center;
+}
+
+.destination-image {
+    width: 100%;
+    max-width: 300px;
+    height: 200px;
+    object-fit: cover;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    transition: transform 0.3s ease;
+}
+
+.destination-image:hover {
+    transform: scale(1.02);
+}
+
+
+
+
+
+/* For mobile responsiveness */
+@media (max-width: 600px) {
+    .image-gallery {
+        flex-direction: column;
+        align-items: center;
+    }
+    
+    .destination-image {
+        max-width: 100%;
+        height: auto;
+    }
+}
+
+
+
+
+
+/* Restaurant Photos */
+.restaurant-photos {
+    display: flex;
+    gap: 8px;
+    margin: 10px 0;
+    overflow-x: auto;
+    padding-bottom: 10px;
+}
+
+.restaurant-photo {
+    width: 150px;
+    height: 100px;
+    object-fit: cover;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    transition: transform 0.3s ease;
+}
+
+.restaurant-photo:hover {
+    transform: scale(1.05);
+}
+
+
+
+
+
+/* Scrollable photos */
+.restaurant-photos::-webkit-scrollbar {
+    height: 5px;
+}
+
+.restaurant-photos::-webkit-scrollbar-thumb {
+    background: var(--primary);
+    border-radius: 5px;
+}
+
+
+
+
+
+/* Mobile responsiveness */
+@media (max-width: 480px) {
+    .restaurant-photo {
+        width: 120px;
+        height: 80px;
+    }
+}
+
+
+
+
+
+/* Booking Information */
+.booking-info {
+    margin-top: 12px;
+    padding-top: 12px;
+    border-top: 1px dashed var(--bot-bubble);
+}
+
+.booking-info p {
+    margin: 6px 0;
+}
+
+.booking-platform {
+    display: inline-block;
+    background: var(--primary);
+    color: white;
+    padding: 3px 8px;
+    border-radius: 4px;
+    text-decoration: none;
+    font-size: 0.8rem;
+    margin-right: 5px;
+    transition: all 0.2s;
+}
+
+.booking-platform:hover {
+    background: var(--primary-dark);
+    transform: translateY(-1px);
+}
+
+.booking-info a {
+    color: var(--primary);
+    text-decoration: none;
+    border-bottom: 1px dotted var(--primary);
+}
+
+.booking-info a:hover {
+    color: var(--primary-dark);
+    border-bottom: 1px solid var(--primary-dark);
+}
+
+
+
+
+
+/* destinations-list */
+
+.destinations-list {
+    margin: 12px 0;
+    padding-left: 20px;
+    list-style-type: none;
+}
+
+.destinations-list li {
+    margin-bottom: 8px;
+    padding: 8px 12px;
+    background: var(--bot-bubble);
+    border-radius: 8px;
+    transition: all 0.2s;
+}
+
+.destinations-list li:hover {
+    background: var(--user-bubble);
+    transform: translateX(5px);
+}
+
+.destinations-list li strong {
+    color: var(--primary);
+}
+
+
+
+
+
+/* Transport-list */
+.itinerary-box {
+    background: var(--bot-bubble);
+    padding: 12px;
+    border-radius: 8px;
+    margin: 10px 0;
+    white-space: pre-line;
+}
+
+.phrase-list, .transport-list {
+    margin: 10px 0;
+    padding-left: 20px;
+}
+
+.phrase-list li, .transport-list li {
+    margin-bottom: 8px;
+}
+
+.weather-info {
+    background: var(--bot-bubble);
+    padding: 12px;
+    border-radius: 8px;
+    margin: 10px 0;
+}
+
+.currency-result {
+    font-size: 1.2rem;
+    font-weight: bold;
+    color: var(--primary);
+    margin: 10px 0;
+    padding: 10px;
+    background: var(--bot-bubble);
+    border-radius: 8px;
+    text-align: center;
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+
+
+
+/* Voice Messages */
+#voice-message {
+    position: relative;
+}
+
+#voice-message.recording {
+    color: var(--accent);
+    animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+    100% { transform: scale(1); }
+}
+
+.voice-level {
+    position: absolute;
+    bottom: -5px;
+    left: 50%;
+    transform: translateX(-50%);
+    height: 3px;
+    background: var(--accent);
+    border-radius: 3px;
+    transition: width 0.1s;
+}
+
+
+
+
+
+/* Speech Button Styles */
+#toggle-speech {
+    color: rgba(255, 255, 255, 0.7);
+    transition: all 0.2s;
+    margin-right: 8px;
+    border: none;
+    background: none;
+    cursor: pointer;
+}
+
+#toggle-speech:hover {
+    color: var(--white);
+    transform: scale(1.1);
+}
+
+#toggle-speech.recording {
+    color: var(--accent);
+    animation: pulse 1.5s infinite;
+}
+
+/* Training Mode Styles */
+.training-input-container {
+    display: flex;
+    gap: 8px;
+    margin: 10px 0;
+    padding: 10px;
+    background: var(--bot-bubble);
+    border-radius: 8px;
+}
+
+.training-input {
+    flex: 1;
+    padding: 8px 12px;
+    border: 1px solid rgba(0,0,0,0.1);
+    border-radius: 4px;
+    font-size: 0.9rem;
+}
+
+.training-input:focus {
+    outline: none;
+    border-color: var(--primary);
+}
+
+.training-submit, .training-cancel {
+    padding: 8px 12px;
+    border: none;
+    border-radius: 4px;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.training-submit {
+    background: var(--primary);
+    color: white;
+}
+
+.training-submit:hover {
+    background: var(--primary-dark);
+}
+
+.training-cancel {
+    background: var(--bot-bubble);
+    color: var(--text-light);
+}
+
+.training-cancel:hover {
+    background: #e0e0e0;
+}
